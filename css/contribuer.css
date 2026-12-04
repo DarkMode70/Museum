@@ -1,0 +1,169 @@
+/* =========================================================
+   MUSEUM 2046 — contribuer.css
+   Styles used only by contribuer.html (Ma contribution au futur).
+   ========================================================= */
+
+.contribute {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 4fr);
+  align-items: start;
+  gap: clamp(var(--space-6), 6vw, var(--space-9));
+}
+
+.notice {
+  margin-top: var(--space-5);
+  padding: var(--space-4) var(--space-5);
+  border: 1px dashed rgba(141, 181, 255, 0.6);
+  border-radius: var(--radius-m);
+  color: var(--color-electric-soft);
+  font-size: var(--text-sm);
+}
+
+.idea-form {
+  display: grid;
+  gap: var(--space-5);
+  margin-top: var(--space-6);
+}
+
+.idea-form__required {
+  font-size: var(--text-sm);
+  color: var(--color-grey);
+}
+
+.idea-form__row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-5);
+}
+
+.idea-form .btn {
+  justify-self: start;
+}
+
+/* Error summary and success message */
+.form-summary {
+  margin-top: var(--space-5);
+  padding: var(--space-4) var(--space-5);
+  border-radius: var(--radius-m);
+  background-color: var(--color-navy);
+}
+
+.form-summary--error {
+  border: 2px solid #F28BA8;
+}
+
+.form-summary--success {
+  border: 2px solid var(--color-gold);
+}
+
+.form-summary__title {
+  font-size: var(--text-lg);
+  font-weight: 600;
+}
+
+.form-summary ul {
+  margin-top: var(--space-2);
+  padding-left: var(--space-5);
+}
+
+.form-summary a {
+  color: var(--color-white);
+  text-underline-offset: 0.2em;
+}
+
+.form-summary p {
+  margin-top: var(--space-2);
+  color: var(--color-grey);
+}
+
+/* Tips on the side */
+.contribute__tips {
+  padding: var(--space-6);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-l);
+  background-color: var(--color-navy);
+}
+
+.contribute__tips-title {
+  font-size: var(--text-xl);
+  font-weight: 600;
+  font-stretch: 108%;
+}
+
+.contribute__steps {
+  display: grid;
+  gap: var(--space-4);
+  margin-block: var(--space-5);
+  counter-reset: step;
+}
+
+.contribute__steps li {
+  position: relative;
+  padding-left: var(--space-7);
+  color: var(--color-grey);
+  counter-increment: step;
+}
+
+.contribute__steps li::before {
+  content: counter(step);
+  position: absolute;
+  left: 0;
+  top: -0.1rem;
+  font-size: var(--text-xl);
+  font-weight: 200;
+  font-stretch: 125%;
+  color: var(--color-gold);
+}
+
+.contribute__steps strong {
+  display: block;
+  color: var(--color-white);
+}
+
+/* Visitor ideas: a third kind of label (diamond shape) */
+.type-label--visiteur {
+  border-style: dotted;
+  border-color: rgba(243, 245, 251, 0.6);
+  color: var(--color-white);
+}
+
+.type-label--visiteur::before {
+  border-radius: 1px;
+  background-color: var(--color-white);
+  transform: rotate(45deg);
+}
+
+.idea {
+  border-style: dotted;
+}
+
+.idea .exhibit__summary strong {
+  color: var(--color-white);
+  font-family: var(--font-sans);
+  font-size: var(--text-sm);
+  font-weight: 600;
+}
+
+.idea__author {
+  margin-top: var(--space-4);
+  font-size: var(--text-sm);
+  font-style: italic;
+  color: var(--color-grey);
+}
+
+.idea__delete {
+  align-self: flex-start;
+  margin-top: var(--space-4);
+  min-height: 2.75rem;
+  padding: var(--space-2) var(--space-4);
+}
+
+@media (max-width: 52rem) {
+  .contribute {
+    grid-template-columns: 1fr;
+  }
+
+  .idea-form__row {
+    grid-template-columns: 1fr;
+  }
+}

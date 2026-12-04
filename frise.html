@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>La machine à remonter le temps — MUSEUM 2046</title>
+  <meta name="description" content="Voyagez de 2006 à 2046 : les réalisations historiques de l’humanité, puis les projections que nous avons aperçues en 2046.">
+  <meta name="theme-color" content="#050814">
+  <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/archivo-variable.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/frise.css">
+  <link rel="stylesheet" href="css/guide.css">
+</head>
+<!-- Direct link to a year: frise.html?annee=2020 -->
+<body data-page="frise">
+  <a class="skip-link" href="#contenu">Aller au contenu</a>
+  <header class="site-header" data-site-header></header>
+
+  <main id="contenu">
+    <section class="page-hero" aria-labelledby="page-title">
+      <div class="container">
+        <h1 class="page-hero__title" id="page-title">La machine à remonter le temps</h1>
+        <p class="page-hero__intro">
+          Choisissez une année entre 2006 et 2046. Avant 2026, vous voyez ce que l’humanité a réellement accompli. Après 2026, ce que nous avons aperçu en 2046 : des projections imaginées, jamais présentées comme des faits.
+        </p>
+      </div>
+    </section>
+
+    <!-- ============ THE MACHINE ============ -->
+    <section class="section machine" aria-labelledby="machine-title">
+      <div class="container">
+        <h2 class="visually-hidden" id="machine-title">Choisir une année</h2>
+
+        <div class="machine__display" data-machine>
+          <output class="machine__year" for="year-slider" data-year-output>2026</output>
+          <p class="machine__period" data-period>Aujourd’hui</p>
+        </div>
+
+        <div class="machine__control">
+          <label class="machine__label" for="year-slider">Année de destination</label>
+          <div class="machine__track">
+            <div class="machine__marks" aria-hidden="true" data-marks></div>
+            <input class="machine__slider" type="range" id="year-slider" min="2006" max="2046" step="1" value="2026" aria-describedby="machine-hint">
+          </div>
+          <div class="machine__scale" aria-hidden="true">
+            <span>2006</span><span>2016</span><span>2026</span><span>2036</span><span>2046</span>
+          </div>
+          <p class="machine__hint" id="machine-hint">Au clavier : flèches gauche et droite pour changer d’année, Début et Fin pour aller en 2006 ou en 2046.</p>
+          <div class="machine__buttons">
+            <button type="button" class="btn btn--ghost" data-jump="prev">Découverte précédente</button>
+            <button type="button" class="btn btn--ghost" data-jump="today">Revenir en 2026</button>
+            <button type="button" class="btn btn--ghost" data-jump="next">Découverte suivante</button>
+          </div>
+        </div>
+
+        <!-- Short sentence read aloud when the year changes -->
+        <p class="visually-hidden" aria-live="polite" data-status></p>
+
+        <div class="machine__results" data-results>
+          <!-- Filled by js/frise.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ THE FULL TIMELINE ============ -->
+    <section class="section section--abyss" aria-labelledby="all-title">
+      <div class="container">
+        <div class="section-heading">
+          <h2 class="section-title" id="all-title">Toute la frise</h2>
+          <p class="section-intro">Chaque ligne est une étape du voyage. Choisissez-en une pour y régler la machine.</p>
+        </div>
+        <div class="periods">
+          <section class="period period--historique" aria-labelledby="period-past-title">
+            <h3 class="period__title" id="period-past-title">
+              <span class="type-label type-label--historique">Réalisations historiques</span>
+              <span class="period__years">2006–2026</span>
+            </h3>
+            <ol class="milestones" role="list" data-all="historique"></ol>
+          </section>
+          <section class="period period--projection" aria-labelledby="period-future-title">
+            <h3 class="period__title" id="period-future-title">
+              <span class="type-label type-label--projection">Projections du futur</span>
+              <span class="period__years">2027–2046</span>
+            </h3>
+            <ol class="milestones" role="list" data-all="projection"></ol>
+          </section>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" data-site-footer></footer>
+
+  <script src="data/rooms.js" defer></script>
+  <script src="data/exhibitions.js" defer></script>
+  <script src="js/layout.js" defer></script>
+  <script src="js/visuals.js" defer></script>
+  <script src="js/main.js" defer></script>
+  <script src="js/frise.js" defer></script>
+  <script src="js/api-config.js" defer></script>
+  <script src="js/api.js" defer></script>
+  <script src="js/guide.js" defer></script>
+</body>
+</html>

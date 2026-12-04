@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>La collection — MUSEUM 2046</title>
+  <meta name="description" content="Recherchez une œuvre de MUSEUM 2046, filtrez par salle, par période ou par type, et retrouvez vos favoris.">
+  <meta name="theme-color" content="#050814">
+  <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/archivo-variable.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/collection.css">
+  <link rel="stylesheet" href="css/guide.css">
+</head>
+<!-- Favorites view: collection.html?vue=favoris -->
+<body data-page="collection">
+  <a class="skip-link" href="#contenu">Aller au contenu</a>
+  <header class="site-header" data-site-header></header>
+
+  <main id="contenu">
+    <section class="page-hero" aria-labelledby="page-title">
+      <div class="container">
+        <h1 class="page-hero__title" id="page-title">La collection</h1>
+        <p class="page-hero__intro">
+          Toutes les œuvres du musée réunies au même endroit. Recherchez une invention, filtrez par salle, par période ou par type, et retrouvez vos favoris.
+        </p>
+        <div class="view-switch" role="group" aria-label="Choisir l’affichage">
+          <button type="button" class="view-switch__button" data-view="toutes" aria-pressed="true">Toutes les œuvres</button>
+          <button type="button" class="view-switch__button" data-view="favoris" aria-pressed="false">
+            Mes favoris <span class="fav-count" data-fav-count>0</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section class="section collection" aria-labelledby="results-title">
+      <div class="container">
+        <!-- Search and filters (hidden in the favorites view) -->
+        <form class="filters" role="search" aria-label="Rechercher et filtrer les œuvres" data-filters>
+          <div class="field filters__search">
+            <label class="field__label" for="search">Rechercher une œuvre</label>
+            <input class="input" type="search" id="search" name="q" placeholder="Exemple : vaccin, Mars, 2020" autocomplete="off">
+          </div>
+          <div class="field">
+            <label class="field__label" for="filter-room">Salle</label>
+            <select class="select" id="filter-room" name="salle">
+              <option value="">Toutes les salles</option>
+              <!-- The rooms are added by js/collection.js -->
+            </select>
+          </div>
+          <div class="field">
+            <label class="field__label" for="filter-years">Années</label>
+            <select class="select" id="filter-years" name="annees">
+              <option value="">De 2006 à 2046</option>
+              <option value="2006-2015">De 2006 à 2015</option>
+              <option value="2016-2026">De 2016 à 2026</option>
+              <option value="2027-2036">De 2027 à 2036</option>
+              <option value="2037-2046">De 2037 à 2046</option>
+            </select>
+          </div>
+          <fieldset class="choices filters__types">
+            <legend class="field__label">Type d’œuvre</legend>
+            <div class="choices__list">
+              <label class="choice"><input type="radio" name="type" value="" checked><span>Toutes</span></label>
+              <label class="choice"><input type="radio" name="type" value="historique"><span>Réalisations historiques</span></label>
+              <label class="choice"><input type="radio" name="type" value="projection"><span>Projections fictives</span></label>
+            </div>
+          </fieldset>
+          <div class="filters__actions">
+            <!-- Results already update while typing; this button is for visitors who expect one -->
+            <button type="submit" class="btn btn--primary">Rechercher</button>
+            <button type="reset" class="btn btn--ghost filters__reset">Effacer les filtres</button>
+          </div>
+        </form>
+
+        <h2 class="visually-hidden" id="results-title" tabindex="-1">Résultats</h2>
+        <p class="results-count" aria-live="polite" data-count></p>
+        <ul class="exhibits" role="list" data-results></ul>
+        <div data-empty></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" data-site-footer></footer>
+
+  <script src="data/rooms.js" defer></script>
+  <script src="data/exhibitions.js" defer></script>
+  <script src="js/layout.js" defer></script>
+  <script src="js/visuals.js" defer></script>
+  <script src="js/main.js" defer></script>
+  <script src="js/collection.js" defer></script>
+  <script src="js/api-config.js" defer></script>
+  <script src="js/api.js" defer></script>
+  <script src="js/guide.js" defer></script>
+</body>
+</html>

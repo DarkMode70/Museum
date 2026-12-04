@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Visite guidée — MUSEUM 2046</title>
+  <meta name="description" content="Suivez une visite guidée de MUSEUM 2046, œuvre après œuvre, jusqu’à un message aux générations futures.">
+  <meta name="theme-color" content="#050814">
+  <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/archivo-variable.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/visite.css">
+  <link rel="stylesheet" href="css/guide.css">
+</head>
+<!-- Start a tour directly: visite.html?visite=express (or complete, insolite) -->
+<body data-page="visite">
+  <a class="skip-link" href="#contenu">Aller au contenu</a>
+  <header class="site-header" data-site-header></header>
+
+  <main id="contenu">
+    <!-- Introduction: hidden by js/visite.js while a tour is running -->
+    <section class="page-hero" data-intro-hero aria-labelledby="page-title">
+      <div class="container">
+        <h1 class="page-hero__title" id="page-title">Visite guidée</h1>
+        <p class="page-hero__intro">
+          Laissez-vous guider d’œuvre en œuvre, comme dans un vrai musée. Avancez à votre rythme : votre progression reste enregistrée sur cet appareil.
+        </p>
+      </div>
+    </section>
+
+    <!-- Everything below is written by js/visite.js:
+         the choice of tour, the tour itself, then the final message -->
+    <div data-visit></div>
+  </main>
+
+  <footer class="site-footer" data-site-footer></footer>
+
+  <script src="data/rooms.js" defer></script>
+  <script src="data/exhibitions.js" defer></script>
+  <script src="data/tours.js" defer></script>
+  <script src="js/layout.js" defer></script>
+  <script src="js/visuals.js" defer></script>
+  <script src="js/main.js" defer></script>
+  <script src="js/visite.js" defer></script>
+  <script src="js/api-config.js" defer></script>
+  <script src="js/api.js" defer></script>
+  <script src="js/guide.js" defer></script>
+</body>
+</html>

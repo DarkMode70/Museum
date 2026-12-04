@@ -1,0 +1,316 @@
+/* =========================================================
+   MUSEUM 2046 — visite.css
+   Styles used only by visite.html (the guided tour).
+   ========================================================= */
+
+/* ---------- Choice of tour ---------- */
+.tours {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr));
+  gap: var(--space-5);
+  margin-top: var(--space-6);
+}
+
+.tour-card {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-m);
+  background-color: var(--color-navy);
+  overflow: hidden;
+}
+
+.tour-card__art {
+  aspect-ratio: 16 / 9;
+  border-bottom: 1px solid var(--color-line);
+}
+
+.tour-card__body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding: var(--space-5);
+}
+
+.tour-card__title {
+  font-size: var(--text-xl);
+  font-weight: 600;
+  font-stretch: 106%;
+}
+
+.tour-card__meta {
+  margin-top: var(--space-2);
+  font-size: var(--text-sm);
+  color: var(--room-color);
+}
+
+.tour-card__text {
+  margin-top: var(--space-3);
+  font-family: var(--font-serif);
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  color: var(--color-grey);
+}
+
+.tour-card__button {
+  align-self: flex-start;
+  margin-top: auto;
+}
+
+.tour-card__text + .tour-card__button {
+  margin-top: var(--space-5);
+}
+
+.resume {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-5);
+  margin-bottom: var(--space-8);
+  padding: var(--space-5) var(--space-6);
+  border: 1px solid var(--color-gold);
+  border-radius: var(--radius-m);
+  background-color: var(--color-navy);
+}
+
+.resume__title {
+  font-size: var(--text-lg);
+  font-weight: 600;
+}
+
+.resume p {
+  margin-top: var(--space-1);
+  color: var(--color-grey);
+}
+
+.resume__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+
+/* ---------- The tour ---------- */
+.tour {
+  padding-top: calc(var(--header-height) + var(--space-6));
+  padding-bottom: clamp(var(--space-8), 8vw, var(--space-9));
+  background:
+    radial-gradient(ellipse 55% 60% at 20% 30%, rgba(76, 141, 255, 0.08), transparent 70%),
+    var(--color-night);
+}
+
+.tour__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+}
+
+.tour__name {
+  font-size: var(--text-xl);
+  font-weight: 600;
+  font-stretch: 110%;
+}
+
+.tour__count {
+  margin-top: var(--space-4);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--color-grey);
+}
+
+.tour__bar {
+  height: 4px;
+  margin-top: var(--space-2);
+  border-radius: 2px;
+  background-color: var(--color-line);
+  overflow: hidden;
+}
+
+.tour__bar span {
+  display: block;
+  height: 100%;
+  background: linear-gradient(90deg, var(--color-gold), var(--color-electric));
+  transition: width 400ms var(--ease);
+}
+
+.tour__room {
+  margin-top: var(--space-6);
+  padding-left: var(--space-3);
+  border-left: 3px solid var(--room-color);
+  color: var(--color-grey);
+}
+
+.tour__room strong {
+  color: var(--color-white);
+  font-weight: 600;
+}
+
+.tour__stop {
+  display: grid;
+  grid-template-columns: minmax(0, 6fr) minmax(0, 6fr);
+  align-items: start;
+  gap: clamp(var(--space-5), 5vw, var(--space-8));
+  margin-top: var(--space-6);
+}
+
+.tour__art {
+  aspect-ratio: 4 / 3;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-l);
+}
+
+.tour__labels {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.tour__year {
+  margin-top: var(--space-5);
+  font-size: var(--text-3xl);
+  font-weight: 200;
+  font-stretch: 125%;
+  line-height: 1;
+  color: var(--room-color);
+}
+
+.tour__title {
+  margin-top: var(--space-3);
+  font-size: var(--text-2xl);
+  font-weight: 500;
+  font-stretch: 106%;
+  line-height: 1.15;
+  text-wrap: balance;
+}
+
+.tour__summary {
+  margin-top: var(--space-4);
+  font-family: var(--font-serif);
+  font-size: var(--text-lg);
+  line-height: 1.65;
+}
+
+.tour__guide {
+  margin-top: var(--space-5);
+  padding: var(--space-4) var(--space-5);
+  border-left: 3px solid var(--room-color);
+  border-radius: 0 var(--radius-m) var(--radius-m) 0;
+  background-color: var(--color-navy);
+}
+
+.tour__guide-label {
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--room-color);
+}
+
+.tour__guide p + p {
+  margin-top: var(--space-1);
+  font-family: var(--font-serif);
+  font-size: var(--text-lg);
+  font-style: italic;
+  line-height: 1.55;
+}
+
+.tour__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  margin-top: var(--space-6);
+}
+
+.tour__nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--space-3);
+  margin-top: var(--space-8);
+  padding-top: var(--space-5);
+  border-top: 1px solid var(--color-line);
+}
+
+.tour__hint {
+  margin-top: var(--space-3);
+  font-size: var(--text-xs);
+  color: var(--color-grey);
+}
+
+@media (max-width: 52rem) {
+  .tour__stop {
+    grid-template-columns: 1fr;
+  }
+
+  .tour__art {
+    aspect-ratio: 16 / 9;
+  }
+
+  .tour__nav .btn {
+    flex: 1 1 10rem;
+  }
+
+  /* Arrow keys are not useful on a phone */
+  .tour__hint {
+    display: none;
+  }
+}
+
+/* ---------- The end: a message to future generations ---------- */
+.tour-end {
+  padding-top: calc(var(--header-height) + var(--space-8));
+  padding-bottom: clamp(var(--space-8), 8vw, var(--space-10));
+  background:
+    radial-gradient(ellipse 60% 50% at 50% 0%, rgba(217, 178, 111, 0.12), transparent 70%),
+    var(--color-night);
+}
+
+.tour-end__inner {
+  max-width: 50rem;
+}
+
+.tour-end__done {
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--color-gold);
+}
+
+.tour-end__title {
+  margin-top: var(--space-3);
+  font-size: var(--text-3xl);
+  font-weight: 500;
+  font-stretch: 108%;
+  line-height: 1.05;
+  text-wrap: balance;
+}
+
+.tour-end__letter {
+  margin-top: var(--space-7);
+  font-family: var(--font-serif);
+  font-size: var(--text-xl);
+  line-height: 1.6;
+}
+
+.tour-end__letter p + p {
+  margin-top: var(--space-4);
+}
+
+.tour-end__signature {
+  font-style: italic;
+  color: var(--color-gold-soft);
+}
+
+.tour-end__summary {
+  margin-top: var(--space-7);
+  padding-top: var(--space-5);
+  border-top: 1px solid var(--color-line);
+  color: var(--color-grey);
+}
+
+.tour-end__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  margin-top: var(--space-5);
+}

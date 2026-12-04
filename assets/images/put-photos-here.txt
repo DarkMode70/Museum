@@ -1,0 +1,7 @@
+Real photos are listed in data/exhibitions.js (field "image").
+They are loaded from Wikimedia Commons, so they need internet.
+Without internet, the generated artwork appears automatically.
+
+To make a photo work offline: open its "imageSource" page, download the
+image (960 px wide is enough), save it here, then change "image" to
+"assets/images/your-file.jpg". Keep imageAlt, imageCredit and imageSource.

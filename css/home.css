@@ -1,0 +1,607 @@
+/* =========================================================
+   MUSEUM 2046 — home.css
+   Styles used only by index.html (the entrance of the museum).
+   ========================================================= */
+
+/* ---------- Hero: le portail du futur ---------- */
+.hero {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: 100vh;
+  min-height: 100svh;
+  padding-top: calc(var(--header-height) + var(--space-7));
+  padding-bottom: var(--space-8);
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse 60% 55% at 76% 42%, rgba(76, 141, 255, 0.16), transparent 70%),
+    linear-gradient(180deg, var(--color-night) 0%, var(--color-abyss) 100%);
+}
+
+.hero__inner {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  align-items: center;
+  gap: var(--space-7);
+}
+
+.hero__text {
+  position: relative;
+  z-index: 1;
+}
+
+.hero__journey {
+  font-size: var(--text-lg);
+  color: var(--color-grey);
+}
+
+/* The big year. --year-stretch is animated by js/home.js */
+.hero__year {
+  display: block;
+  margin-top: var(--space-2);
+  font-size: clamp(5.5rem, 3rem + 13vw, 15rem);
+  font-weight: 200;
+  font-stretch: var(--year-stretch, 125%);
+  font-variant-numeric: tabular-nums;
+  line-height: 0.86;
+  letter-spacing: -0.02em;
+  color: var(--color-white);
+  background: linear-gradient(180deg, var(--color-white) 35%, var(--color-electric-soft) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.journey-pending .hero__year {
+  opacity: 0;
+}
+
+.hero__title {
+  margin-top: var(--space-5);
+  font-size: clamp(1.125rem, 0.9rem + 1.1vw, 1.875rem);
+  font-weight: 600;
+  font-stretch: 125%;
+  letter-spacing: 0.14em;
+  line-height: 1.25;
+  text-transform: uppercase;
+  color: var(--color-gold);
+}
+
+.hero__intro {
+  margin-top: var(--space-5);
+  max-width: 34rem;
+  font-family: var(--font-serif);
+  font-size: var(--text-xl);
+  line-height: 1.55;
+  color: var(--color-white);
+}
+
+.hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  margin-top: var(--space-6);
+}
+
+.hero__slogan {
+  margin-top: var(--space-6);
+  font-family: var(--font-serif);
+  font-style: italic;
+  color: var(--color-grey);
+}
+
+.hero__portal {
+  position: relative;
+}
+
+.portal {
+  width: 100%;
+  max-width: 34rem;
+  margin-inline: auto;
+  overflow: visible;
+}
+
+.portal__tick {
+  stroke: rgba(160, 180, 230, 0.45);
+  stroke-width: 1;
+}
+
+.portal__tick--major {
+  stroke: var(--color-white);
+  stroke-width: 1.5;
+}
+
+.portal__tick--today {
+  stroke: var(--color-gold);
+  stroke-width: 2.5;
+}
+
+.portal__label {
+  fill: var(--color-grey);
+  font-family: var(--font-sans);
+  font-size: 15px;
+  font-stretch: 115%;
+}
+
+.portal__label--today {
+  fill: var(--color-gold);
+  font-weight: 600;
+}
+
+@media (max-width: 52rem) {
+  .hero__inner {
+    grid-template-columns: 1fr;
+  }
+
+  /* On small screens the dial sits behind the text, softly */
+  .hero__portal {
+    position: absolute;
+    top: 9rem;
+    right: -42%;
+    width: 95vw;
+    opacity: 0.32;
+    pointer-events: none;
+  }
+
+  /* Year labels of the dial would collide with the text */
+  .portal__label {
+    display: none;
+  }
+
+  .hero__actions .btn {
+    flex: 1 1 100%;
+  }
+}
+
+/* ---------- La découverte du jour ---------- */
+.daily {
+  display: grid;
+  grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
+  align-items: center;
+  gap: clamp(var(--space-6), 5vw, var(--space-8));
+}
+
+.daily__art {
+  aspect-ratio: 4 / 3;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-l);
+}
+
+.daily__date {
+  margin-top: var(--space-2);
+  color: var(--color-grey);
+  font-size: var(--text-sm);
+}
+
+.daily__labels {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+  margin-top: var(--space-6);
+}
+
+.daily__year {
+  margin-top: var(--space-5);
+  font-size: var(--text-3xl);
+  font-weight: 200;
+  font-stretch: 125%;
+  line-height: 1;
+  color: var(--room-color, var(--color-gold));
+}
+
+.daily__title {
+  margin-top: var(--space-3);
+  font-size: var(--text-xl);
+  font-weight: 600;
+  font-stretch: 105%;
+  line-height: 1.25;
+  text-wrap: balance;
+}
+
+.daily__summary {
+  margin-top: var(--space-4);
+  font-family: var(--font-serif);
+  font-size: var(--text-lg);
+  line-height: 1.6;
+  color: var(--color-grey);
+}
+
+.daily__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  margin-top: var(--space-6);
+}
+
+@media (max-width: 52rem) {
+  .daily {
+    grid-template-columns: 1fr;
+  }
+
+  .daily__art {
+    order: 2;
+  }
+}
+
+/* ---------- Le plan du musée (the five rooms) ---------- */
+.rooms {
+  border-top: 1px solid var(--color-line);
+}
+
+.room-row {
+  position: relative;
+  display: grid;
+  grid-template-columns: 7rem minmax(0, 1fr) minmax(0, 18rem);
+  align-items: center;
+  gap: var(--space-6);
+  padding-block: var(--space-6);
+  border-bottom: 1px solid var(--color-line);
+  transition: background-color var(--duration) var(--ease);
+}
+
+.room-row:hover {
+  background-color: rgba(17, 26, 56, 0.6);
+}
+
+/* The whole row is clickable, but only the title is the real link */
+.room-row__link {
+  text-decoration: none;
+}
+
+.room-row__link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+.room-row__link:focus-visible {
+  outline: none;
+}
+
+.room-row:focus-within {
+  outline: 3px solid var(--color-gold);
+  outline-offset: 2px;
+  border-radius: var(--radius-s);
+}
+
+.room-row__number {
+  padding-left: var(--space-3);
+  font-size: clamp(2.5rem, 1.8rem + 2.4vw, 4rem);
+  font-weight: 200;
+  font-stretch: 125%;
+  line-height: 1;
+  color: var(--color-grey);
+  border-left: 3px solid var(--room-color);
+  transition: color var(--duration) var(--ease);
+}
+
+.room-row:hover .room-row__number {
+  color: var(--room-color);
+}
+
+.room-row__title {
+  font-size: var(--text-xl);
+  font-weight: 600;
+  font-stretch: 108%;
+  line-height: 1.2;
+}
+
+.room-row:hover .room-row__title {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+
+.room-row__tagline {
+  margin-top: var(--space-2);
+  font-family: var(--font-serif);
+  font-size: var(--text-lg);
+  color: var(--color-grey);
+}
+
+.room-row__meta {
+  margin-top: var(--space-3);
+  font-size: var(--text-sm);
+  color: var(--color-grey);
+}
+
+.room-row__art {
+  aspect-ratio: 16 / 9;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-m);
+  transition: border-color var(--duration) var(--ease);
+}
+
+.room-row:hover .room-row__art {
+  border-color: var(--room-color);
+}
+
+@media (max-width: 52rem) {
+  .room-row {
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: var(--space-4) var(--space-5);
+  }
+
+  .room-row__number {
+    align-self: start;
+  }
+
+  .room-row__art {
+    grid-column: 1 / -1;
+    aspect-ratio: 21 / 8;
+  }
+}
+
+/* ---------- Exposition temporaire ---------- */
+.temporary {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  align-items: center;
+  gap: clamp(var(--space-5), 4vw, var(--space-7));
+  margin-top: clamp(var(--space-7), 6vw, var(--space-8));
+  padding: clamp(var(--space-4), 3vw, var(--space-5));
+  border: 1px dashed var(--room-color);
+  border-radius: var(--radius-l);
+  background-color: var(--color-navy);
+}
+
+.temporary__art {
+  aspect-ratio: 4 / 3;
+  border-radius: var(--radius-m);
+}
+
+.temporary__kicker {
+  color: var(--room-color);
+  font-size: var(--text-sm);
+  font-weight: 600;
+}
+
+.temporary__title {
+  margin-top: var(--space-2);
+  font-size: var(--text-2xl);
+  font-weight: 500;
+  font-stretch: 110%;
+  line-height: 1.1;
+}
+
+.temporary__intro {
+  margin-top: var(--space-4);
+  max-width: 36rem;
+  font-family: var(--font-serif);
+  font-size: var(--text-lg);
+  line-height: 1.6;
+  color: var(--color-grey);
+}
+
+.temporary__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  margin-top: var(--space-5);
+}
+
+@media (max-width: 52rem) {
+  .temporary {
+    grid-template-columns: 1fr;
+  }
+
+  .temporary__art {
+    aspect-ratio: 16 / 9;
+  }
+}
+
+.frise-link {
+  margin-top: var(--space-7);
+}
+
+/* ---------- La frise (preview of the timeline) ---------- */
+.ribbon {
+  position: relative;
+  height: 10rem;
+  margin-bottom: var(--space-7);
+}
+
+.ribbon__line {
+  position: absolute;
+  top: 62%;
+  height: 2px;
+}
+
+.ribbon__line--past {
+  left: 0;
+  width: 50%;
+  background-color: var(--color-gold);
+}
+
+.ribbon__line--future {
+  left: 50%;
+  width: 50%;
+  background-image: repeating-linear-gradient(90deg, var(--color-electric) 0 6px, transparent 6px 13px);
+}
+
+.ribbon__today {
+  position: absolute;
+  top: 8%;
+  left: 50%;
+  height: 62%;
+  border-left: 1px solid var(--color-gold);
+  padding-left: var(--space-2);
+  color: var(--color-gold);
+  font-size: var(--text-xs);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.ribbon__year {
+  position: absolute;
+  top: calc(62% + 1rem);
+  transform: translateX(-50%);
+  color: var(--color-grey);
+  font-size: var(--text-sm);
+  font-stretch: 115%;
+}
+
+.ribbon__year--start {
+  transform: none;
+}
+
+.ribbon__year--end {
+  transform: translateX(-100%);
+}
+
+.ribbon__dot {
+  position: absolute;
+  top: 62%;
+  width: 0.875rem;
+  height: 0.875rem;
+  margin-top: calc(-0.4375rem + 1px);
+  margin-left: -0.4375rem;
+  border-radius: 50%;
+}
+
+.ribbon__dot--historique {
+  background-color: var(--color-gold);
+  box-shadow: 0 0 0 3px var(--color-abyss);
+}
+
+.ribbon__dot--projection {
+  background-color: var(--color-abyss);
+  border: 2px dashed var(--color-electric-soft);
+}
+
+@media (max-width: 52rem) {
+  .ribbon__today {
+    font-size: 0.75rem;
+  }
+}
+
+@media (max-width: 30rem) {
+  /* Only the first, middle and last years fit on a phone */
+  .ribbon__year--minor {
+    display: none;
+  }
+}
+
+/* ---------- Notre mission ---------- */
+.journey {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.journey__step {
+  position: relative;
+  padding-top: var(--space-6);
+  padding-right: var(--space-6);
+  border-top: 2px solid var(--color-gold);
+}
+
+/* The middle step is the future: dashed line, hollow dot */
+.journey__step:nth-child(2) {
+  border-top: 2px dashed var(--color-electric);
+}
+
+.journey__step::before {
+  content: "";
+  position: absolute;
+  top: -0.5625rem;
+  left: 0;
+  width: 1rem;
+  height: 1rem;
+  border-radius: 50%;
+  background-color: var(--color-gold);
+  box-shadow: 0 0 0 4px var(--color-night);
+}
+
+.journey__step:nth-child(2)::before {
+  background-color: var(--color-night);
+  border: 2px solid var(--color-electric-soft);
+}
+
+.journey__when {
+  font-size: var(--text-2xl);
+  font-weight: 200;
+  font-stretch: 125%;
+  line-height: 1.05;
+  color: var(--color-gold);
+}
+
+.journey__step:nth-child(2) .journey__when {
+  color: var(--color-electric-soft);
+}
+
+.journey__title {
+  margin-top: var(--space-4);
+  font-size: var(--text-xl);
+  font-weight: 600;
+  font-stretch: 105%;
+}
+
+.journey__text {
+  margin-top: var(--space-2);
+  max-width: 22rem;
+  font-family: var(--font-serif);
+  font-size: var(--text-lg);
+  line-height: 1.6;
+  color: var(--color-grey);
+}
+
+.promises {
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+  gap: var(--space-6) var(--space-7);
+  margin-top: clamp(var(--space-8), 8vw, var(--space-9));
+  padding: clamp(var(--space-5), 4vw, var(--space-7));
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-l);
+  background-color: var(--color-navy);
+}
+
+.promises__title {
+  font-size: var(--text-xl);
+  font-weight: 600;
+  font-stretch: 112%;
+}
+
+.promises__list {
+  display: grid;
+  gap: var(--space-5);
+}
+
+.promises__list li {
+  padding-bottom: var(--space-5);
+  border-bottom: 1px solid var(--color-line);
+}
+
+.promises__list h4 {
+  font-size: var(--text-lg);
+  font-weight: 600;
+}
+
+.promises__list p {
+  margin-top: var(--space-2);
+  color: var(--color-grey);
+}
+
+.promises__actions {
+  grid-column: 2;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+
+@media (max-width: 52rem) {
+  .journey {
+    grid-template-columns: 1fr;
+    gap: var(--space-7);
+  }
+
+  .promises {
+    grid-template-columns: 1fr;
+  }
+
+  .promises__actions {
+    grid-column: 1;
+  }
+}
+

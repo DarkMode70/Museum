@@ -1,0 +1,53 @@
+# =========================================================
+# MUSEUM 2046 — mise en ligne sur Render (offre gratuite)
+# Render lit ce fichier (« Blueprint ») et crée deux services web :
+# - museum-2046 : le site, l'API, le serveur MCP et la bulle de chat ;
+# - truth-lab   : THE TRUTH LAB (défi A2TS), projet à part (dossier truthLab).
+# Les deux utilisent la même clé Gemini : Render la demande pour chacun.
+# Les secrets sont créés par Render (generateValue), jamais écrits ici.
+# =========================================================
+services:
+  - type: web
+    name: museum-2046
+    runtime: node
+    plan: free
+    rootDir: mcp-server
+    buildCommand: npm ci && npm run build
+    startCommand: npm start
+    healthCheckPath: /api/sante
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: HOST
+        value: 0.0.0.0
+      - key: TRUST_PROXY
+        value: "1"
+      - key: MUSEUM_ADMIN_TOKEN
+        generateValue: true
+      - key: MUSEUM_JURY_TOKEN
+        generateValue: true
+      - key: MUSEUM_CONFIRM_SECRET
+        generateValue: true
+      # La clé Gemini du musée, pour la bulle de chat : Render la demande à la création
+      # (elle n'est jamais écrite ici). Clé Google AI Studio (AQ. ou AIza) -> Gemini, détecté automatiquement.
+      - key: LLM_API_KEY
+        sync: false
+
+  - type: web
+    name: truth-lab
+    runtime: node
+    plan: free
+    rootDir: truthLab
+    buildCommand: npm ci && npm run build
+    startCommand: npm start
+    healthCheckPath: /api/sante
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: HOST
+        value: 0.0.0.0
+      - key: TRUST_PROXY
+        value: "1"
+      # La même clé Gemini que le musée : collez la même valeur quand Render la demande.
+      - key: LLM_API_KEY
+        sync: false

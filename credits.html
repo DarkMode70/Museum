@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Crédits des images — MUSEUM 2046</title>
+  <meta name="description" content="Les auteurs et les licences des photos exposées dans MUSEUM 2046.">
+  <meta name="theme-color" content="#050814">
+  <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/archivo-variable.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/credits.css">
+  <link rel="stylesheet" href="css/guide.css">
+</head>
+<body data-page="credits">
+  <a class="skip-link" href="#contenu">Aller au contenu</a>
+  <header class="site-header" data-site-header></header>
+
+  <main id="contenu">
+    <section class="page-hero" aria-labelledby="page-title">
+      <div class="container">
+        <h1 class="page-hero__title" id="page-title">Crédits des images</h1>
+        <p class="page-hero__intro">
+          Toutes les photos du musée viennent de Wikimedia Commons. Elles sont dans le domaine public ou sous licence libre : voici leurs auteurs. Les projections fictives n’existent pas encore : leurs photos montrent la recherche réelle d’aujourd’hui qui les a inspirées, et portent l’étiquette « Photo d’inspiration ».
+        </p>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="photos-title">
+      <div class="container">
+        <h2 class="section-title" id="photos-title">Les photos exposées</h2>
+        <ul class="credits" role="list" data-credits>
+          <!-- Filled by js/credits.js from data/exhibitions.js -->
+        </ul>
+      </div>
+    </section>
+
+    <section class="section section--abyss" aria-labelledby="other-title">
+      <div class="container credits-other">
+        <h2 class="section-title" id="other-title">Autres ressources</h2>
+        <p>Sans connexion Internet, les photos sont remplacées par des illustrations dessinées par le code du site (fichier <code>js/visuals.js</code>).</p>
+        <p>Polices de caractères : Archivo et Newsreader, sous licence SIL Open Font License.</p>
+        <p>Les sources des informations historiques sont indiquées dans la fiche de chaque œuvre.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" data-site-footer></footer>
+
+  <script src="data/rooms.js" defer></script>
+  <script src="data/exhibitions.js" defer></script>
+  <script src="js/layout.js" defer></script>
+  <script src="js/visuals.js" defer></script>
+  <script src="js/main.js" defer></script>
+  <script src="js/credits.js" defer></script>
+  <script src="js/api-config.js" defer></script>
+  <script src="js/api.js" defer></script>
+  <script src="js/guide.js" defer></script>
+</body>
+</html>

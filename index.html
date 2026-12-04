@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MUSEUM 2046 — The Future of Humanity</title>
+  <meta name="description" content="Un musée numérique venu de 2046 : découvrez les réussites de l’humanité de 2006 à aujourd’hui, et les projections qui pourraient changer notre avenir.">
+  <meta name="theme-color" content="#050814">
+  <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/archivo-variable.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/home.css">
+  <link rel="stylesheet" href="css/game.css">
+  <link rel="stylesheet" href="css/guide.css">
+  <script src="js/journey.js"></script>
+</head>
+<body data-page="home">
+  <a class="skip-link" href="#contenu">Aller au contenu</a>
+
+  <!-- Header and footer are written by js/layout.js (same on every page) -->
+  <header class="site-header" data-site-header></header>
+
+  <main id="contenu">
+
+    <!-- ============ HERO: LE PORTAIL DU FUTUR ============ -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="container hero__inner">
+        <div class="hero__text">
+          <p class="hero__journey">
+            Départ en 2026, arrivée en
+            <span class="hero__year" data-hero-year>2046</span>
+          </p>
+          <h1 class="hero__title" id="hero-title">
+            <span class="visually-hidden">MUSEUM 2046 : </span>
+            <span lang="en">The Future of Humanity</span>
+          </h1>
+          <p class="hero__intro">
+            Nous avons voyagé vingt ans dans le futur. Nous en sommes revenus avec les découvertes qui ont transformé l’humanité. Ce musée les partage avec vous, pour que chacun puisse imaginer et construire l’avenir.
+          </p>
+          <div class="hero__actions">
+            <a class="btn btn--primary btn--grand" href="#salles">Entrer dans le musée</a>
+            <a class="btn btn--ghost btn--grand" href="#mission">Découvrir notre mission</a>
+          </div>
+          <p class="hero__slogan" lang="en">Discover Yesterday. Explore Tomorrow. Inspire Humanity.</p>
+        </div>
+
+        <!-- The time dial: 2006 on the left, 2046 on the right.
+             Ticks are added by js/home.js -->
+        <div class="hero__portal" aria-hidden="true">
+          <svg class="portal" viewBox="0 0 600 600" focusable="false">
+            <defs>
+              <radialGradient id="portal-core" cx="50%" cy="50%" r="50%">
+                <stop offset="0" stop-color="#8DB5FF" stop-opacity="0.9"/>
+                <stop offset="0.35" stop-color="#4C8DFF" stop-opacity="0.35"/>
+                <stop offset="1" stop-color="#4C8DFF" stop-opacity="0"/>
+              </radialGradient>
+            </defs>
+            <!-- Receding rings: the tunnel towards the future -->
+            <g class="portal__tunnel" fill="none" stroke="#8DB5FF">
+              <circle cx="300" cy="300" r="214" stroke-opacity="0.10"/>
+              <circle cx="300" cy="286" r="176" stroke-opacity="0.13"/>
+              <circle cx="300" cy="274" r="140" stroke-opacity="0.17"/>
+              <circle cx="300" cy="264" r="106" stroke-opacity="0.22"/>
+              <circle cx="300" cy="256" r="76" stroke-opacity="0.3"/>
+              <circle cx="300" cy="250" r="50" stroke-opacity="0.42"/>
+              <circle cx="300" cy="246" r="28" stroke-opacity="0.6"/>
+            </g>
+            <circle cx="300" cy="244" r="70" fill="url(#portal-core)"/>
+            <circle cx="300" cy="244" r="5" fill="#F3F5FB"/>
+            <!-- Outer dial -->
+            <circle cx="300" cy="300" r="262" fill="none" stroke="rgba(160,180,230,0.22)"/>
+            <g class="portal__ticks" data-portal-ticks></g>
+            <path class="portal__past" data-portal-past fill="none" stroke="#D9B26F" stroke-width="3" stroke-linecap="round"/>
+            <path class="portal__future" data-portal-future fill="none" stroke="#4C8DFF" stroke-width="3" stroke-linecap="round" stroke-dasharray="2 9"/>
+            <path class="portal__journey" data-portal-journey fill="none" stroke="#8DB5FF" stroke-width="3" stroke-linecap="round"/>
+            <circle class="portal__traveller" data-portal-traveller r="8" fill="#F3F5FB" stroke="#4C8DFF" stroke-width="3"/>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ L'AVENTURE DE PINGU (jeu du défi « Le pingouin prend la page ! ») ============
+         The whole game world is made of real HTML elements.
+         The three levels are written below, in <template> tags: js/game.js copies
+         one of them into the game world and turns each element into a game object. -->
+    <section class="section adventure" id="aventure" aria-labelledby="aventure-title">
+      <div class="container">
+        <div class="adventure__intro">
+          <div>
+            <h2 class="section-title" id="aventure-title">Le musée devient un terrain de jeu.</h2>
+            <p class="section-intro">Accompagnez Pingu dans une aventure au cœur du Musée 2046. Explorez les galeries, récupérez les fragments de mémoire et restaurez les grandes réussites de l’Humanité.</p>
+          </div>
+          <a class="btn btn--primary btn--grand adventure__play" href="#jeu" data-game-focus>Jouer à l’aventure</a>
+        </div>
+
+        <div class="game-layout">
+          <!-- The game -->
+          <div class="game" id="jeu" data-game role="group" aria-label="Jeu : Pingu, la dernière mémoire de 2046">
+            <div class="game-hud">
+              <div class="game-hud__stats">
+                <p class="game-stat game-stat__level" data-hud-level>Niveau 1 sur 3</p>
+                <p class="game-stat">Score <strong data-hud-score>0</strong></p>
+                <p class="game-stat"><span data-hud-items-label>Fragments</span> <strong data-hud-items>0/3</strong></p>
+                <p class="game-stat">Énergie <span class="game-energy" data-hud-energy role="img" aria-label="Énergie : 3 sur 3"><span></span><span></span><span></span></span></p>
+                <p class="game-stat">Noyaux <span class="game-cores" data-hud-cores role="img" aria-label="Noyaux de mémoire restaurés : 0 sur 3"><span></span><span></span><span></span></span></p>
+              </div>
+              <div class="game-hud__buttons">
+                <button type="button" class="game-button" data-game-pause disabled>Pause</button>
+                <button type="button" class="game-button" data-game-restart disabled>Recommencer le niveau</button>
+                <button type="button" class="game-button" data-game-sound aria-pressed="false">Son : activé</button>
+                <button type="button" class="game-button game-button--tags" data-game-tags aria-pressed="false">Voir les balises HTML</button>
+              </div>
+            </div>
+            <div class="game-progress" aria-hidden="true"><span data-hud-progress></span></div>
+
+            <div class="game-viewport" data-game-viewport role="region" aria-label="Terrain de jeu" aria-describedby="game-controls-help">
+              <div class="game-stage" data-game-stage data-theme="tech">
+                <div class="game-world" data-game-world></div>
+              </div>
+              <p class="game-banner is-hidden" data-game-banner aria-hidden="true"></p>
+
+              <!-- Panels shown above the game (start, pause, level done, victory) -->
+              <div class="game-overlay" data-game-overlay>
+                <div class="game-panel" data-game-panel>
+                  <p class="game-panel__kicker">Défi Kernel Panic Systems : « Le pingouin prend la page ! »</p>
+                  <h3 class="game-panel__title"><span lang="en">Pingu: The Last Memory of 2046</span></h3>
+                  <p class="game-panel__subtitle">La dernière mémoire de l’Humanité</p>
+                  <p class="game-panel__text">2046. La mémoire centrale du musée est corrompue : les grandes réussites de l’Humanité s’effacent. Aidez Pingu à restaurer les trois noyaux de mémoire. <strong>Premier objectif : récupérer 3 fragments d’énergie.</strong></p>
+                  <ul class="game-panel__keys" id="game-controls-help">
+                    <li><kbd>←</kbd> <kbd>→</kbd> ou <kbd>Q</kbd> <kbd>D</kbd> : se déplacer</li>
+                    <li><kbd>Espace</kbd> ou <kbd>↑</kbd> : sauter</li>
+                    <li><kbd>Échap</kbd> : pause</li>
+                    <li>Sur téléphone : boutons sous le jeu</li>
+                  </ul>
+                  <div class="game-panel__actions">
+                    <button type="button" class="btn btn--primary btn--grand" data-game-start>Commencer l’aventure</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <p class="game-message" data-game-message aria-live="polite">Le musée attend son héros.</p>
+
+            <div class="game-touch" role="group" aria-label="Commandes tactiles">
+              <div class="game-touch__group">
+                <button type="button" tabindex="-1" data-touch="left" aria-label="Aller à gauche">◀</button>
+                <button type="button" tabindex="-1" data-touch="right" aria-label="Aller à droite">▶</button>
+              </div>
+              <button type="button" tabindex="-1" data-touch="jump">Sauter</button>
+            </div>
+          </div>
+
+          <!-- Next to the game: inventory and the explanation for the jury -->
+          <aside class="game-side" aria-label="Autour du jeu">
+            <div class="game-card">
+              <h3 class="game-card__title">Inventaire</h3>
+              <!-- The inventory is a real <ul>: each object found becomes an <li> -->
+              <ul class="game-inventory" data-game-inventory>
+                <li class="is-empty">Aucun objet pour l’instant.</li>
+              </ul>
+            </div>
+            <!-- Shown only when the museum server is there (see js/api.js) -->
+            <div class="game-card" data-leaderboard hidden>
+              <h3 class="game-card__title">Classement</h3>
+              <ol class="game-ranking" data-leaderboard-list></ol>
+              <p>Les meilleurs scores inscrits sur le serveur du musée. Une IA peut lire ce classement, mais jamais le modifier.</p>
+            </div>
+            <div class="game-card">
+              <h3 class="game-card__title">La page devient le terrain de jeu</h3>
+              <p>Ici, chaque objet du jeu est une vraie balise HTML de la page :</p>
+              <dl class="tag-map">
+                <div><dt><code>&lt;div&gt;</code></dt><dd>sols, murs, portes, ascenseurs et barrières</dd></div>
+                <div><dt><code>&lt;span&gt;</code></dt><dd>fragments, artefacts et souvenirs à ramasser</dd></div>
+                <div><dt><code>&lt;button&gt;</code></dt><dd>interrupteurs que Pingu actionne en sautant dessus</dd></div>
+                <div><dt><code>&lt;ul&gt; &lt;li&gt;</code></dt><dd>pierres du gué et pont végétal (niveau 2), et l’inventaire ci-dessus</dd></div>
+                <div><dt><code>&lt;p&gt;</code></dt><dd>indices écrits sur les murs du musée</dd></div>
+                <div><dt><code>&lt;form&gt; &lt;input&gt;</code></dt><dd>le terminal de l’archive centrale (niveau 3)</dd></div>
+                <div><dt><code>&lt;details&gt;</code></dt><dd>l’archive secrète du laboratoire (niveau 3)</dd></div>
+              </dl>
+              <p>Pour le voir, cliquez sur <strong>« Voir les balises HTML »</strong> au-dessus du jeu, à côté de « Pause » : chaque objet affiche alors sa balise sur une étiquette dorée.</p>
+              <p>Pingu est provisoire : il est lui-même dessiné avec des balises <code>&lt;span&gt;</code>, en attendant la mascotte officielle du défi.</p>
+            </div>
+          </aside>
+        </div>
+
+        <!-- ============ LEVEL 1: La salle des intelligences ============
+             --x, --y = position (pixels) · --w, --h = size · world = 960 x 540 per screen -->
+        <template id="niveau-1" data-title="La salle des intelligences" data-theme="tech" data-width="2600"
+          data-start="60" data-item-label="Fragments" data-item-name="Fragment d’énergie"
+          data-objective="Récupère les 3 fragments d’énergie, ouvre la porte de sécurité et rejoins le noyau de mémoire."
+          data-memory="La mémoire de la salle Technologie et intelligence artificielle est restaurée." data-room="technologie">
+          <div class="g-solid g-ground" style="--x:0;--y:480;--w:520;--h:60"></div>
+          <div class="g-solid g-ground" style="--x:640;--y:480;--w:520;--h:60"></div>
+          <div class="g-solid g-ground" style="--x:1400;--y:480;--w:1200;--h:60"></div>
+          <p class="g-clue" style="--x:40;--y:290;--w:230">Les fragments bleus sont de vrais &lt;span&gt; : touche-les pour les récupérer.</p>
+          <div class="g-solid" style="--x:300;--y:380;--w:140;--h:20"></div>
+          <span class="g-item" style="--x:358;--y:330"></span>
+          <div class="g-checkpoint" style="--x:700;--y:420;--w:10;--h:60"></div>
+          <p class="g-clue" style="--x:730;--y:300;--w:180">Barrière corrompue : saute par-dessus !</p>
+          <div class="g-hazard" style="--x:790;--y:440;--w:40;--h:40"></div>
+          <div class="g-solid" style="--x:900;--y:380;--w:120;--h:20"></div>
+          <div class="g-solid" style="--x:1040;--y:290;--w:110;--h:20"></div>
+          <span class="g-item" style="--x:1083;--y:240"></span>
+          <div class="g-solid g-moving" data-move="x" data-range="110" data-period="3.2" style="--x:1180;--y:440;--w:110;--h:18"></div>
+          <div class="g-solid" style="--x:1500;--y:380;--w:100;--h:20"></div>
+          <div class="g-solid" style="--x:1640;--y:290;--w:100;--h:20"></div>
+          <span class="g-item" style="--x:1678;--y:240"></span>
+          <div class="g-hazard g-moving" data-move="y" data-range="110" data-period="2.4" style="--x:1840;--y:330;--w:30;--h:40"></div>
+          <p class="g-clue" style="--x:1780;--y:150;--w:210">La porte obéit à un vrai &lt;button&gt;. Saute dessus pour l’activer.</p>
+          <button class="g-switch" type="button" tabindex="-1" aria-pressed="false" data-action="open" data-target="porte-1" style="--x:1910;--y:462;--w:56;--h:18">ON</button>
+          <div class="g-door" id="porte-1" style="--x:1990;--y:0;--w:30;--h:480"></div>
+          <div class="g-core" style="--x:2420;--y:370;--w:80;--h:110"></div>
+        </template>
+
+        <!-- ============ LEVEL 2: Le jardin de demain ============ -->
+        <template id="niveau-2" data-title="Le jardin de demain" data-theme="garden" data-width="2800"
+          data-start="60" data-item-label="Artefacts" data-item-name="Artefact écologique"
+          data-objective="Traverse le gué, résous l’énigme des énergies pour faire pousser le pont, et trouve le passage caché."
+          data-memory="La mémoire de la salle Environnement et développement durable est restaurée." data-room="environnement">
+          <div class="g-hazard g-water" style="--x:0;--y:505;--w:2800;--h:35"></div>
+          <div class="g-solid g-ground" style="--x:0;--y:480;--w:420;--h:60"></div>
+          <p class="g-clue" style="--x:40;--y:280;--w:260">Ce gué est une vraie liste &lt;ul&gt; : chaque &lt;li&gt; est une pierre. Les pierres fêlées s’effondrent !</p>
+          <ul class="g-stones" style="--x:470;--y:440;--gap:60;--lw:70">
+            <li></li>
+            <li class="is-fragile"></li>
+            <li></li>
+            <li class="is-fragile"></li>
+            <li></li>
+          </ul>
+          <span class="g-item" style="--x:753;--y:390"></span>
+          <div class="g-solid g-ground" style="--x:1110;--y:480;--w:640;--h:60"></div>
+          <div class="g-checkpoint" style="--x:1140;--y:420;--w:10;--h:60"></div>
+          <p class="g-clue" style="--x:1180;--y:160;--w:290">Énigme du jardin : le soleil réveille le vent, puis le vent pousse l’eau. Saute sur les boutons dans cet ordre.</p>
+          <p class="g-sign" style="--x:1238;--y:430;--w:60">Eau</p>
+          <button class="g-switch" type="button" tabindex="-1" aria-pressed="false" data-action="garden" data-step="eau" aria-label="Bouton Eau" style="--x:1240;--y:462;--w:56;--h:18"></button>
+          <div class="g-solid" style="--x:1450;--y:360;--w:110;--h:20"></div>
+          <span class="g-item" style="--x:1493;--y:310"></span>
+          <p class="g-sign" style="--x:1388;--y:430;--w:60">Soleil</p>
+          <button class="g-switch" type="button" tabindex="-1" aria-pressed="false" data-action="garden" data-step="soleil" aria-label="Bouton Soleil" style="--x:1390;--y:462;--w:56;--h:18"></button>
+          <p class="g-sign" style="--x:1598;--y:430;--w:60">Vent</p>
+          <button class="g-switch" type="button" tabindex="-1" aria-pressed="false" data-action="garden" data-step="vent" aria-label="Bouton Vent" style="--x:1600;--y:462;--w:56;--h:18"></button>
+          <!-- This list is empty at first: each correct switch adds an <li> -->
+          <ul class="g-garden" data-garden style="--x:1760;--y:440;--gap:12;--lw:120"></ul>
+          <div class="g-solid g-ground" style="--x:2150;--y:480;--w:650;--h:60"></div>
+          <div class="g-hazard g-moving" data-move="y" data-range="110" data-period="2.2" style="--x:2270;--y:330;--w:26;--h:40"></div>
+          <p class="g-clue" style="--x:2180;--y:170;--w:210">Certaines haies ne sont que des illusions… avance sans peur.</p>
+          <div class="g-solid g-hedge" style="--x:2420;--y:0;--w:44;--h:300"></div>
+          <div class="g-secret" style="--x:2420;--y:300;--w:44;--h:180"></div>
+          <span class="g-item" style="--x:2520;--y:440"></span>
+          <div class="g-core" style="--x:2620;--y:370;--w:80;--h:110"></div>
+        </template>
+
+        <!-- ============ LEVEL 3: Le laboratoire de l'Humanité ============ -->
+        <template id="niveau-3" data-title="Le laboratoire de l’Humanité" data-theme="lab" data-width="2800"
+          data-start="60" data-item-label="Souvenirs" data-item-name="Souvenir"
+          data-objective="Retrouve les 3 souvenirs dorés, ouvre l’archive cachée et entre le bon code dans le terminal."
+          data-memory="La mémoire de la Collection insolite est restaurée : la première image d’un trou noir." data-room="insolite">
+          <div class="g-solid g-ground" style="--x:0;--y:480;--w:700;--h:60"></div>
+          <p class="g-clue" style="--x:40;--y:280;--w:250">Trois souvenirs dorés se cachent ici. Ensemble, ils donnent le code du terminal.</p>
+          <div class="g-hazard g-laser" data-blink="1.4,1.1" style="--x:360;--y:300;--w:14;--h:180"></div>
+          <span class="g-item" data-name="Souvenir : un anneau de lumière autour d’une ombre" style="--x:540;--y:440"></span>
+          <div class="g-solid g-moving" data-move="y" data-range="190" data-period="4.4" style="--x:720;--y:280;--w:110;--h:18"></div>
+          <div class="g-solid g-ground" style="--x:860;--y:480;--w:1940;--h:60"></div>
+          <div class="g-solid" style="--x:880;--y:260;--w:440;--h:18"></div>
+          <span class="g-item" data-name="Souvenir : au cœur de la galaxie M87" style="--x:1280;--y:210"></span>
+          <div class="g-hazard g-laser" data-blink="1.2,1.2" style="--x:1100;--y:300;--w:14;--h:180"></div>
+          <div class="g-checkpoint" style="--x:1350;--y:420;--w:10;--h:60"></div>
+          <details class="g-archive" style="--x:1400;--y:360;--w:220;--h:110">
+            <summary>Archive cachée</summary>
+            <p>Note du conservateur : le code d’accès est l’année où cette mémoire a été dévoilée au monde.</p>
+          </details>
+          <div class="g-solid" style="--x:1680;--y:380;--w:100;--h:20"></div>
+          <span class="g-item" data-name="Souvenir : dévoilée le 10 avril 2019" style="--x:1718;--y:330"></span>
+          <div class="g-terminal" data-code="2019" style="--x:1870;--y:270;--w:260;--h:210">
+            <form class="g-terminal__form" novalidate>
+              <label for="code-archive">Code de l’archive centrale</label>
+              <input id="code-archive" name="code" type="text" inputmode="numeric" autocomplete="off" disabled aria-describedby="code-aide code-retour">
+              <p id="code-aide">4 chiffres. Relisez vos souvenirs.</p>
+              <div class="g-terminal__actions">
+                <button type="submit" disabled>Valider</button>
+                <button type="button" class="is-secondary" data-terminal-quit disabled>Quitter</button>
+              </div>
+              <p class="g-terminal__feedback" id="code-retour"></p>
+            </form>
+          </div>
+          <div class="g-door" id="porte-3" style="--x:2180;--y:0;--w:30;--h:480"></div>
+          <div class="g-core" style="--x:2560;--y:370;--w:80;--h:110"></div>
+        </template>
+      </div>
+    </section>
+
+    <!-- ============ LA DÉCOUVERTE DU JOUR ============ -->
+    <section class="section section--abyss" id="decouverte" aria-labelledby="decouverte-title">
+      <div class="container">
+        <div class="daily" data-daily>
+          <!-- Filled by js/home.js -->
+          <h2 class="section-title" id="decouverte-title">La découverte du jour</h2>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ LES CINQ SALLES ============ -->
+    <section class="section" id="salles" aria-labelledby="salles-title">
+      <div class="container">
+        <div class="section-heading">
+          <h2 class="section-title" id="salles-title">Le plan du musée</h2>
+          <p class="section-intro">
+            Cinq salles, cinq domaines où l’humanité a progressé. Chacune expose des réalisations historiques documentées, puis une projection de ce que nous avons vu en 2046.
+          </p>
+        </div>
+        <ol class="rooms" role="list" data-rooms>
+          <!-- Filled by js/home.js from data/rooms.js -->
+        </ol>
+
+        <!-- Temporary exhibition: filled by js/home.js -->
+        <article class="temporary" data-temporary aria-labelledby="temporary-title"></article>
+      </div>
+    </section>
+
+    <!-- ============ APERÇU DE LA FRISE ============ -->
+    <section class="section section--abyss" id="frise" aria-labelledby="frise-title">
+      <div class="container">
+        <div class="section-heading">
+          <h2 class="section-title" id="frise-title">Quarante ans, de 2006 à 2046</h2>
+          <p class="section-intro">
+            À gauche de 2026, ce que l’humanité a réellement accompli. À droite, ce que nous avons aperçu en 2046 : des projections imaginées, jamais présentées comme des faits.
+          </p>
+        </div>
+
+        <div class="ribbon" data-ribbon aria-hidden="true">
+          <!-- Visual summary drawn by js/home.js -->
+        </div>
+
+        <div class="periods">
+          <section class="period period--historique" aria-labelledby="period-past-title">
+            <h3 class="period__title" id="period-past-title">
+              <span class="type-label type-label--historique">Réalisations historiques</span>
+              <span class="period__years">2006–2026</span>
+            </h3>
+            <ol class="milestones" role="list" data-milestones="historique"></ol>
+          </section>
+          <section class="period period--projection" aria-labelledby="period-future-title">
+            <h3 class="period__title" id="period-future-title">
+              <span class="type-label type-label--projection">Projections du futur</span>
+              <span class="period__years">2027–2046</span>
+            </h3>
+            <ol class="milestones" role="list" data-milestones="projection"></ol>
+          </section>
+        </div>
+        <p class="frise-link">
+          <a class="btn btn--primary" href="frise.html">Ouvrir la machine à remonter le temps</a>
+        </p>
+      </div>
+    </section>
+
+    <!-- ============ NOTRE MISSION ============ -->
+    <section class="section" id="mission" aria-labelledby="mission-title">
+      <div class="container">
+        <div class="section-heading">
+          <h2 class="section-title" id="mission-title">Notre mission</h2>
+          <p class="section-intro">
+            Ce musée est né d’un voyage. Voici comment il s’est déroulé, et ce que nous en avons rapporté.
+          </p>
+        </div>
+
+        <ol class="journey" role="list">
+          <li class="journey__step">
+            <p class="journey__when">2026</p>
+            <h3 class="journey__title">Le départ</h3>
+            <p class="journey__text">Une simple question posée à une intelligence artificielle nous propulse vingt ans plus tard.</p>
+          </li>
+          <li class="journey__step">
+            <p class="journey__when">2046</p>
+            <h3 class="journey__title">La découverte</h3>
+            <p class="journey__text">Nous y voyons des inventions, des découvertes et des progrès qui ont transformé la vie de l’humanité.</p>
+          </li>
+          <li class="journey__step">
+            <p class="journey__when">Retour en 2026</p>
+            <h3 class="journey__title">La transmission</h3>
+            <p class="journey__text">Nous créons ce musée pour partager ces réussites avec les générations d’aujourd’hui et leur donner envie de bâtir un avenir meilleur.</p>
+          </li>
+        </ol>
+
+        <div class="promises">
+          <h3 class="promises__title">Nos engagements</h3>
+          <ul class="promises__list" role="list">
+            <li>
+              <h4>Un musée ouvert à toutes et à tous</h4>
+              <p>Navigation au clavier, textes lisibles, contrastes élevés et animations réduites si votre appareil le demande.</p>
+            </li>
+            <li>
+              <h4>Le vrai et l’imaginé, toujours séparés</h4>
+              <p>Chaque œuvre porte une étiquette : réalisation historique avec sa source, ou projection fictive avec son inspiration scientifique.</p>
+            </li>
+            <li>
+              <h4>Un musée qui donne envie d’agir</h4>
+              <p>Chaque réussite répond à un problème réel. Les prochaines solutions viendront peut-être de vous.</p>
+            </li>
+          </ul>
+          <div class="promises__actions">
+            <a class="btn btn--primary" href="visite.html">Commencer la visite guidée</a>
+            <a class="btn btn--ghost" href="contribuer.html">Proposer une invention</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" data-site-footer></footer>
+
+  <!-- Scripts: data first, then shared code, then this page's code -->
+  <script src="data/rooms.js" defer></script>
+  <script src="data/exhibitions.js" defer></script>
+  <script src="js/layout.js" defer></script>
+  <script src="js/visuals.js" defer></script>
+  <script src="js/main.js" defer></script>
+  <script src="js/home.js" defer></script>
+  <script src="js/api-config.js" defer></script>
+  <script src="js/api.js" defer></script>
+  <script src="js/guide.js" defer></script>
+  <script src="js/game.js" defer></script>
+</body>
+</html>

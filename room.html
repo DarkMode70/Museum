@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- The title is updated by js/room.js with the room's name -->
+  <title>Salle d’exposition — MUSEUM 2046</title>
+  <meta name="description" content="Une salle d’exposition de MUSEUM 2046 : réalisations historiques documentées et projections du futur.">
+  <meta name="theme-color" content="#050814">
+  <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/archivo-variable.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/room.css">
+  <link rel="stylesheet" href="css/guide.css">
+</head>
+<!-- One page for the five rooms: room.html?id=sante, room.html?id=technologie, ... -->
+<body data-page="room">
+  <a class="skip-link" href="#contenu">Aller au contenu</a>
+
+  <!-- Header and footer are written by js/layout.js (same on every page) -->
+  <header class="site-header" data-site-header></header>
+
+  <main id="contenu">
+    <!-- Room introduction: filled by js/room.js -->
+    <section class="room-hero" data-room-hero aria-labelledby="room-title">
+      <div class="container">
+        <h1 class="room-hero__title" id="room-title">Chargement de la salle…</h1>
+      </div>
+    </section>
+
+    <!-- The exhibits of the room -->
+    <section class="section" aria-labelledby="exhibits-title" data-exhibits-section>
+      <div class="container">
+        <div class="exhibits-heading">
+          <h2 class="section-title" id="exhibits-title">Les œuvres de la salle</h2>
+          <dl class="legend">
+            <div>
+              <dt><span class="type-label type-label--historique">Réalisation historique</span></dt>
+              <dd>Un fait réel, daté et accompagné de sa source.</dd>
+            </div>
+            <div>
+              <dt><span class="type-label type-label--projection">Projection fictive</span></dt>
+              <dd>Un scénario imaginé pour 2027–2046, inspiré de recherches réelles.</dd>
+            </div>
+            <div>
+              <dt><span class="legend-chip">Photo d’inspiration</span></dt>
+              <dd>Une vraie photo de la recherche d’aujourd’hui, pas l’invention elle-même.</dd>
+            </div>
+          </dl>
+        </div>
+        <ul class="exhibits" role="list" data-exhibits>
+          <!-- Filled by js/room.js from data/exhibitions.js -->
+        </ul>
+      </div>
+    </section>
+
+    <!-- Previous and next rooms: filled by js/room.js -->
+    <nav class="container room-nav" aria-label="Salles voisines" data-room-nav></nav>
+  </main>
+
+  <footer class="site-footer" data-site-footer></footer>
+
+  <script src="data/rooms.js" defer></script>
+  <script src="data/exhibitions.js" defer></script>
+  <script src="js/layout.js" defer></script>
+  <script src="js/visuals.js" defer></script>
+  <script src="js/main.js" defer></script>
+  <script src="js/room.js" defer></script>
+  <script src="js/api-config.js" defer></script>
+  <script src="js/api.js" defer></script>
+  <script src="js/guide.js" defer></script>
+</body>
+</html>

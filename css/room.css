@@ -1,0 +1,222 @@
+/* =========================================================
+   MUSEUM 2046 — room.css
+   Styles used only by room.html (one exhibition room).
+   Each room sets --room-color, so the same styles give every
+   room its own identity.
+   ========================================================= */
+
+/* ---------- Room introduction ---------- */
+.room-hero {
+  position: relative;
+  padding-top: calc(var(--header-height) + var(--space-6));
+  padding-bottom: clamp(var(--space-7), 6vw, var(--space-8));
+  /* First line = fallback for older browsers that do not know color-mix() */
+  background: linear-gradient(180deg, var(--color-night) 0%, var(--color-abyss) 100%);
+  background:
+    radial-gradient(ellipse 55% 70% at 85% 30%, color-mix(in srgb, var(--room-color, #4C8DFF) 16%, transparent), transparent 70%),
+    linear-gradient(180deg, var(--color-night) 0%, var(--color-abyss) 100%);
+  border-bottom: 1px solid var(--color-line);
+}
+
+.breadcrumb ol {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  font-size: var(--text-sm);
+  color: var(--color-grey);
+}
+
+.breadcrumb li + li::before {
+  content: "/";
+  margin-right: var(--space-2);
+  color: var(--color-line-strong);
+}
+
+.breadcrumb a {
+  color: var(--color-grey);
+  text-decoration: none;
+}
+
+.breadcrumb a:hover {
+  color: var(--color-white);
+  text-decoration: underline;
+}
+
+.room-hero__layout {
+  display: grid;
+  grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
+  align-items: center;
+  gap: clamp(var(--space-6), 5vw, var(--space-8));
+  margin-top: var(--space-6);
+}
+
+.room-hero__number {
+  display: inline-block;
+  padding-left: var(--space-3);
+  border-left: 3px solid var(--room-color);
+  font-size: var(--text-lg);
+  font-weight: 300;
+  font-stretch: 125%;
+  color: var(--room-color);
+}
+
+.room-hero__title {
+  margin-top: var(--space-4);
+  font-size: var(--text-3xl);
+  font-weight: 500;
+  font-stretch: 108%;
+  line-height: 1.05;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+
+.room-hero__tagline {
+  margin-top: var(--space-5);
+  font-family: var(--font-serif);
+  font-size: var(--text-xl);
+  font-style: italic;
+  line-height: 1.45;
+  color: var(--color-white);
+}
+
+.room-hero__intro {
+  margin-top: var(--space-4);
+  max-width: 36rem;
+  font-family: var(--font-serif);
+  font-size: var(--text-lg);
+  line-height: 1.65;
+  color: var(--color-grey);
+}
+
+.room-hero__count {
+  margin-top: var(--space-5);
+  font-size: var(--text-sm);
+  color: var(--color-grey);
+}
+
+.room-hero__art {
+  aspect-ratio: 5 / 4;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-l);
+}
+
+/* Small museum plan: 01 02 03 04 05 */
+.museum-plan {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+  margin-top: var(--space-5);
+}
+
+.museum-plan__label {
+  margin-right: var(--space-2);
+  font-size: var(--text-sm);
+  color: var(--color-grey);
+}
+
+.museum-plan a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+  border: 1px solid var(--color-line-strong);
+  border-radius: var(--radius-s);
+  font-stretch: 120%;
+  font-size: var(--text-sm);
+  text-decoration: none;
+  color: var(--color-grey);
+}
+
+.museum-plan a:hover {
+  border-color: var(--plan-color);
+  color: var(--color-white);
+}
+
+.museum-plan a[aria-current="page"] {
+  border-color: var(--plan-color);
+  background-color: var(--plan-color);
+  color: var(--color-night);
+  font-weight: 700;
+}
+
+@media (max-width: 52rem) {
+  .room-hero__layout {
+    grid-template-columns: 1fr;
+  }
+
+  .room-hero__art {
+    aspect-ratio: 16 / 9;
+  }
+}
+
+/* ---------- Previous / next room ---------- */
+.room-nav {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-5);
+  padding-bottom: clamp(var(--space-8), 8vw, var(--space-9));
+}
+
+.room-nav__link {
+  display: block;
+  padding: var(--space-5) var(--space-6);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-m);
+  text-decoration: none;
+  transition: border-color var(--duration) var(--ease);
+}
+
+.room-nav__link:hover {
+  border-color: var(--link-color);
+}
+
+.room-nav__link--next {
+  text-align: right;
+}
+
+.room-nav__direction {
+  display: block;
+  font-size: var(--text-sm);
+  color: var(--color-grey);
+}
+
+.room-nav__name {
+  display: block;
+  margin-top: var(--space-2);
+  font-size: var(--text-lg);
+  font-weight: 600;
+  font-stretch: 106%;
+}
+
+.room-nav__name span {
+  color: var(--link-color);
+  font-weight: 300;
+  font-stretch: 125%;
+}
+
+@media (max-width: 40rem) {
+  .room-nav {
+    grid-template-columns: 1fr;
+  }
+
+  .room-nav__link--next {
+    text-align: left;
+  }
+}
+
+/* ---------- Room not found ---------- */
+.room-missing {
+  max-width: 36rem;
+  margin-top: var(--space-6);
+}
+
+.room-missing p {
+  margin-top: var(--space-4);
+  color: var(--color-grey);
+}
+
+.room-missing .btn {
+  margin-top: var(--space-6);
+}
