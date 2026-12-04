@@ -1,0 +1,28 @@
+{
+  "name": "museum-2046-mcp",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Serveur MCP et API du MUSEUM 2046 : une IA peut visiter le musée, chercher des œuvres et proposer des idées.",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=22.13"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "start": "node --disable-warning=ExperimentalWarning dist/src/http.js",
+    "start:stdio": "node --disable-warning=ExperimentalWarning dist/src/stdio.js",
+    "test": "npm run build && node --disable-warning=ExperimentalWarning --test --test-concurrency=1 dist/test/server.test.js dist/test/chat.test.js",
+    "token": "node -e \"console.log(require('node:crypto').randomBytes(32).toString('base64url'))\""
+  },
+  "dependencies": {
+    "@modelcontextprotocol/node": "2.1.2",
+    "@modelcontextprotocol/server": "2.4.0",
+    "zod": "4.6.7",
+    "@modelcontextprotocol/client": "2.4.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.19.0",
+    "typescript": "7.0.2"
+  }
+}
